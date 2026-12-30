@@ -154,8 +154,15 @@ class TestLatestExecutionsApi(ApiTestBase):
     @patch("gmo_fx.api.api_base.get")
     def test_should_get_timestamp(self, get_mock: MagicMock):
         execution = self.check_parse_a_data(
-            get_mock, timestamp="2024-01-02T20:11:00.000Z"
+            get_mock, timestamp="2024-01-02T20:11:00.001Z"
         )
+        assert execution.timestamp == datetime(
+            2024, 1, 2, 20, 11, 0, 1000, tzinfo=timezone.utc
+        )
+
+    @patch("gmo_fx.api.api_base.get")
+    def test_should_get_timestamp_without_fraction(self, get_mock: MagicMock):
+        execution = self.check_parse_a_data(get_mock, timestamp="2024-01-02T20:11:00Z")
         assert execution.timestamp == datetime(2024, 1, 2, 20, 11, tzinfo=timezone.utc)
 
     @patch("gmo_fx.api.api_base.get")

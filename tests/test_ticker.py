@@ -1,7 +1,7 @@
 from typing import Callable, Optional
 from unittest.mock import MagicMock, patch
 from gmo_fx.api.ticker import Ticker, TickerApi, TickerResponse
-from datetime import datetime
+from datetime import datetime, timezone
 
 from tests.api_test_base import ApiTestBase
 
@@ -67,9 +67,7 @@ class TestTickerApi(ApiTestBase):
             "symbol": symbol,
             "ask": ask,
             "bid": bid,
-            "timestamp": (timestamp or datetime.now()).strftime(
-                "%Y-%m-%dT%H:%M:%S.%fZ"
-            ),
+            "timestamp": (timestamp or datetime.now()).isoformat(),
             "status": status,
         }
 
@@ -119,7 +117,9 @@ class TestTickerApi(ApiTestBase):
     @patch("gmo_fx.api.api_base.get")
     def test_should_get_timestamp_from_ticker(self, get_mock: MagicMock):
         def fixture_timestamp(symbol: str):
-            return datetime(2000, 12, self.SYMBOLS.index(symbol) + 1)  # 0日はないので
+            return datetime(2000, 12, self.SYMBOLS.index(symbol) + 1).replace(
+                tzinfo=timezone.utc
+            )  # 0日はないので
 
         def fixture_ticker_data(symbol: str) -> dict:
             timestamp = fixture_timestamp(symbol)

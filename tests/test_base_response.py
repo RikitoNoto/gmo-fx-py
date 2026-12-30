@@ -1,14 +1,14 @@
 import pytest
 from gmo_fx.errors import ApiError
 from gmo_fx.api.response import Response
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 class TestBaseResponse:
     convert_response_testdata = [
-        (0, datetime(2001, 12, 12)),
-        (0, datetime(2010, 3, 1)),
-        (0, datetime(2020, 5, 20)),
+        (0, datetime(2001, 12, 12, tzinfo=timezone.utc)),
+        (0, datetime(2010, 3, 1, tzinfo=timezone.utc)),
+        (0, datetime(2020, 5, 20, tzinfo=timezone.utc)),
     ]
 
     @pytest.mark.parametrize("status, time", convert_response_testdata)
@@ -19,7 +19,7 @@ class TestBaseResponse:
     ):
         data = {
             "status": status,
-            "responsetime": time.strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
+            "responsetime": time.isoformat(),
         }
         response = Response(data)
         assert response.response_status == status

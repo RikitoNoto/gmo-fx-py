@@ -50,9 +50,9 @@ class ExecutionsResponse(ResponseBase):
                 fee=float(d["fee"]),
                 settled_swap=float(d["settledSwap"]),
                 amount=float(d["amount"]),
-                timestamp=datetime.strptime(
-                    d["timestamp"], "%Y-%m-%dT%H:%M:%S.%fZ"
-                ).replace(tzinfo=timezone.utc),
+                timestamp=datetime.fromisoformat(d["timestamp"]).replace(
+                    tzinfo=timezone.utc
+                ),
                 client_order_id=d.get("clientOrderId"),
             )
             for d in data
