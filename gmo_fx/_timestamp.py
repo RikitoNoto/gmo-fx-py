@@ -6,6 +6,6 @@ def parse_timestamp(value: str) -> datetime:
 
     GMOは`2019-03-19T02:15:06.059Z`のほかに、
     小数秒の無い`2019-03-19T02:15:06Z`も返す。
+    末尾の`Z`を`fromisoformat`で読めるのはPython 3.11以降。
     """
-    time_format = "%Y-%m-%dT%H:%M:%S.%fZ" if "." in value else "%Y-%m-%dT%H:%M:%SZ"
-    return datetime.strptime(value, time_format)
+    return datetime.fromisoformat(value).replace(tzinfo=None)
