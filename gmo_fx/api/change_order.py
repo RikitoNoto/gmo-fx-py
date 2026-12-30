@@ -5,7 +5,6 @@ from typing import Optional
 
 from requests import Response
 
-from gmo_fx._timestamp import parse_timestamp
 from gmo_fx.api.api_base import PrivateApiBase
 from gmo_fx.api.response import Response as ResponseBase
 from gmo_fx.common import SettleType, Side, Symbol
@@ -70,7 +69,9 @@ class ChangeOrderResponse(ResponseBase):
                 price=float(d["price"]),
                 status=Order.Status(d["status"]),
                 expiry=datetime.strptime(d["expiry"], "%Y%m%d").date(),
-                timestamp=parse_timestamp(d["timestamp"]).replace(tzinfo=timezone.utc),
+                timestamp=datetime.fromisoformat(d["timestamp"]).replace(
+                    tzinfo=timezone.utc
+                ),
             )
             for d in data
         ]

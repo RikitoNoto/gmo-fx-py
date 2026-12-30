@@ -3,7 +3,6 @@ from datetime import date, datetime, timezone
 from enum import Enum
 from typing import Optional
 from requests import Response
-from gmo_fx._timestamp import parse_timestamp
 from gmo_fx.api.api_base import PrivateApiBase
 
 from gmo_fx.common import (
@@ -71,7 +70,9 @@ class IfoOrderResponse(ResponseBase):
                 price=float(d["price"]),
                 status=IfoOrder.Status(d["status"]),
                 expiry=datetime.strptime(d["expiry"], "%Y%m%d").date(),
-                timestamp=parse_timestamp(d["timestamp"]).replace(tzinfo=timezone.utc),
+                timestamp=datetime.fromisoformat(d["timestamp"]).replace(
+                    tzinfo=timezone.utc
+                ),
             )
             for d in data
         ]

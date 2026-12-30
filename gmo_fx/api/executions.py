@@ -2,7 +2,6 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 from requests import Response
-from gmo_fx._timestamp import parse_timestamp
 from gmo_fx.api.api_base import PrivateApiBase
 from gmo_fx.api.response import Response as ResponseBase
 from gmo_fx.common import Side, Symbol, SettleType
@@ -51,7 +50,9 @@ class ExecutionsResponse(ResponseBase):
                 fee=float(d["fee"]),
                 settled_swap=float(d["settledSwap"]),
                 amount=float(d["amount"]),
-                timestamp=parse_timestamp(d["timestamp"]).replace(tzinfo=timezone.utc),
+                timestamp=datetime.fromisoformat(d["timestamp"]).replace(
+                    tzinfo=timezone.utc
+                ),
                 client_order_id=d.get("clientOrderId"),
             )
             for d in data

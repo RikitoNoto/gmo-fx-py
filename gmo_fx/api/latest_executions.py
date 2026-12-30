@@ -2,7 +2,6 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
 from requests import Response
-from gmo_fx._timestamp import parse_timestamp
 from gmo_fx.api.api_base import PrivateApiBase
 from gmo_fx.api.response import Response as ResponseBase
 from gmo_fx.common import SettleType, Side, Symbol
@@ -53,7 +52,9 @@ class LatestExecutionsResponse(ResponseBase):
                 loss_gain=float(d["lossGain"]),
                 fee=float(d["fee"]),
                 settled_swap=float(d["settledSwap"]),
-                timestamp=parse_timestamp(d["timestamp"]).replace(tzinfo=timezone.utc),
+                timestamp=datetime.fromisoformat(d["timestamp"]).replace(
+                    tzinfo=timezone.utc
+                ),
             )
             for d in data
         ]

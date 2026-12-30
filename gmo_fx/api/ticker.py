@@ -1,7 +1,6 @@
 from dataclasses import dataclass
-from datetime import datetime
-from requests import get, Response
-from gmo_fx._timestamp import parse_timestamp
+from datetime import datetime, timezone
+from requests import Response
 from gmo_fx.api.api_base import PublicApiBase
 from gmo_fx.api.response import Response as ResponseBase
 from gmo_fx.common import Symbol
@@ -32,7 +31,9 @@ class TickerResponse(ResponseBase):
                 ask=d["ask"],
                 bid=d["bid"],
                 status=d["status"],
-                timestamp=parse_timestamp(d["timestamp"]),
+                timestamp=datetime.fromisoformat(d["timestamp"]).replace(
+                    tzinfo=timezone.utc
+                ),
             )
             for d in data
         ]

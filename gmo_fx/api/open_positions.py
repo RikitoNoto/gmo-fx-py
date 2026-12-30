@@ -3,7 +3,6 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional
 from requests import Response
-from gmo_fx._timestamp import parse_timestamp
 from gmo_fx.api.api_base import PrivateApiBase
 from gmo_fx.api.response import Response as ResponseBase
 from gmo_fx.common import Side, Symbol
@@ -43,7 +42,9 @@ class OpenPositionsResponse(ResponseBase):
                 price=float(d["price"]),
                 loss_gain=float(d["lossGain"]),
                 total_swap=float(d["totalSwap"]),
-                timestamp=parse_timestamp(d["timestamp"]).replace(tzinfo=timezone.utc),
+                timestamp=datetime.fromisoformat(d["timestamp"]).replace(
+                    tzinfo=timezone.utc
+                ),
             )
             for d in data
         ]
