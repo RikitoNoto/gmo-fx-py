@@ -135,6 +135,11 @@ class TestChangeOrderApi(ApiTestBase):
         )
 
     @patch("gmo_fx.api.api_base.post")
+    def test_should_get_timestamp_without_fraction(self, post_mock: MagicMock):
+        order = self.check_parse_a_data(post_mock, timestamp="2024-09-13T15:21:03Z")
+        assert order.timestamp == datetime(2024, 9, 13, 15, 21, 3, tzinfo=timezone.utc)
+
+    @patch("gmo_fx.api.api_base.post")
     def test_should_get_normal_order_type(self, post_mock: MagicMock):
         order = self.check_parse_a_data(post_mock, order_type="NORMAL")
         assert order.order_type == Order.OrderType.NORMAL
