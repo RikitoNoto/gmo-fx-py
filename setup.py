@@ -8,6 +8,7 @@ URL = "https://github.com/RikitoNoto/gmo-fx-py"
 LICENSE = "MIT"
 DOWNLOAD_URL = "https://github.com/RikitoNoto/gmo-fx-py"
 VERSION = "0.16.0"
+PYTHON_REQUIRES = ">=3.11"
 INSTALL_REQUIRES = [
     "requests>=2.31.0",
 ]
@@ -26,6 +27,7 @@ setup(
     license=LICENSE,
     download_url=DOWNLOAD_URL,
     version=VERSION,
+    python_requires=PYTHON_REQUIRES,
     install_requires=INSTALL_REQUIRES,
     packages=find_packages(),
 )
