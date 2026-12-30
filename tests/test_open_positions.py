@@ -212,3 +212,10 @@ class TestOpenPositionApi(ApiTestBase):
         assert response.open_positions[0].timestamp == datetime(
             2019, 3, 21, 5, 18, 9, 11000, tzinfo=timezone.utc
         )
+
+    @patch("gmo_fx.api.api_base.get")
+    def test_should_get_timestamp_without_fraction(self, get_mock: MagicMock):
+        response = self.check_parse_a_data(get_mock, timestamp="2019-03-21T05:18:09Z")
+        assert response.open_positions[0].timestamp == datetime(
+            2019, 3, 21, 5, 18, 9, tzinfo=timezone.utc
+        )

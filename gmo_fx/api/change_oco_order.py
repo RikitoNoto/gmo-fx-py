@@ -82,9 +82,9 @@ class ChangeOcoOrderResponse(ResponseBase):
                     else None
                 ),
                 expiry=datetime.strptime(d["expiry"], "%Y%m%d").date(),
-                timestamp=datetime.strptime(
-                    d["timestamp"], "%Y-%m-%dT%H:%M:%S.%fZ"
-                ).replace(tzinfo=timezone.utc),
+                timestamp=datetime.fromisoformat(d["timestamp"]).replace(
+                    tzinfo=timezone.utc
+                ),
             )
             for d in data
         ]

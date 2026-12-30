@@ -84,9 +84,9 @@ class OrdersResponse(ResponseBase):
                     if d.get("expiry")
                     else None
                 ),
-                timestamp=datetime.strptime(
-                    d["timestamp"], "%Y-%m-%dT%H:%M:%S.%fZ"
-                ).replace(tzinfo=timezone.utc),
+                timestamp=datetime.fromisoformat(d["timestamp"]).replace(
+                    tzinfo=timezone.utc
+                ),
                 client_order_id=d.get("clientOrderId"),
                 cancel_type=(
                     Order.CancelType(d["cancelType"]) if d.get("cancelType") else None

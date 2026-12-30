@@ -189,6 +189,13 @@ class TestSpeedOrderApi(ApiTestBase):
         )
 
     @patch("gmo_fx.api.api_base.post")
+    def test_should_get_timestamp_without_fraction(self, post_mock: MagicMock):
+        response = self.check_parse_a_data(post_mock, timestamp="2024-09-13T15:21:03Z")
+        assert response.speed_orders[0].timestamp == datetime(
+            2024, 9, 13, 15, 21, 3, tzinfo=timezone.utc
+        )
+
+    @patch("gmo_fx.api.api_base.post")
     def test_should_parse_some_data(self, post_mock: MagicMock) -> SpeedOrderResponse:
         post_mock.return_value = self.create_response(
             data=[self.create_speed_order_data(), self.create_speed_order_data()]

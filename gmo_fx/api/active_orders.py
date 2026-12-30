@@ -64,9 +64,9 @@ class ActiveOrdersResponse(ResponseBase):
                 price=float(d["price"]),
                 status=ActiveOrder.Status(d["status"]),
                 expiry=datetime.strptime(d["expiry"], "%Y%m%d").date(),
-                timestamp=datetime.strptime(
-                    d["timestamp"], "%Y-%m-%dT%H:%M:%S.%fZ"
-                ).replace(tzinfo=timezone.utc),
+                timestamp=datetime.fromisoformat(d["timestamp"]).replace(
+                    tzinfo=timezone.utc
+                ),
                 client_order_id=d.get("clientOrderId"),
             )
             for d in data

@@ -178,6 +178,13 @@ class TestActiveOrdersApi(ApiTestBase):
         )
 
     @patch("gmo_fx.api.api_base.get")
+    def test_should_get_timestamp_without_fraction(self, get_mock: MagicMock):
+        response = self.check_parse_a_data(get_mock, timestamp="2024-09-13T15:21:03Z")
+        assert response.active_orders[0].timestamp == datetime(
+            2024, 9, 13, 15, 21, 3, tzinfo=timezone.utc
+        )
+
+    @patch("gmo_fx.api.api_base.get")
     def test_should_parse_multiple_data(self, get_mock: MagicMock):
         get_mock.return_value = self.create_response(
             data={
